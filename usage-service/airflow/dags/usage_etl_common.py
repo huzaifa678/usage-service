@@ -13,6 +13,14 @@ ENV_SECRET = os.environ.get("USAGE_ETL_ENV_SECRET", "usage-etl-env")
 # Kafka consumer). Empty -> the namespace default SA.
 SERVICE_ACCOUNT = os.environ.get("USAGE_ETL_SERVICE_ACCOUNT") or None
 
+# Confluent-compatible schema registry the ETL consumer deserializes Avro
+# against. Points at the in-cluster Apicurio ccompat endpoint
+# (gitops/infra/schema-registry); override via the Airflow chart's extraEnv.
+SCHEMA_REGISTRY_URL = os.environ.get(
+    "SCHEMA_REGISTRY_URL",
+    "http://schema-registry.schema-registry.svc.cluster.local:8080/apis/ccompat/v7",
+)
+
 # Horizontal fan-out per stage (default 1 = single pod, current behaviour).
 # Consumer pods share group.id, so Kafka splits partitions across them: keep
 # INGEST_PARALLELISM <= the topic's partition count. Embed pods stay disjoint
@@ -35,7 +43,9 @@ def make_pod_task(
     identical pods in parallel. extra_env adds pod-level env vars on top of the
     usage-etl-env Secret (e.g. AGGREGATE_FULL_REFRESH for the true-up DAG).
     """
-    base_env = [
+    # SCHEMA_REGISTRY_URL is set on every ETL pod so the Avro deserializer can
+    # reach the registry; an explicit pod env overrides anything in the Secret.
+    base_env = [k8s.V1EnvVar(name="SCHEMA_REGISTRY_URL", value=SCHEMA_REGISTRY_URL)] + [
         k8s.V1EnvVar(name=name, value=value)
         for name, value in (extra_env or {}).items()
     ]
