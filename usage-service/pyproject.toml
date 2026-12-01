@@ -24,7 +24,6 @@ dependencies = [
     "langchain-openai==1.4.1",
     "langchain-postgres==0.0.19",
     "pgvector==0.3.6",
-    "sentence-transformers==5.6.1",
     # Utilities & resilience
     "python-dotenv==1.2.2",
     "requests==2.34.2",
