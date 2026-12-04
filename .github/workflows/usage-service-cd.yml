@@ -1,7 +1,7 @@
 name: usage-service CD
 
 on:
-  pull_request:
+  push:
     branches: [main]
     paths: [usage-service/**]
   workflow_dispatch:
@@ -14,9 +14,9 @@ on:
 jobs:
   promote:
     runs-on: ubuntu-latest
-    # prod (the pull_request leg) is gated by the `production` GitHub Environment
+    # prod (the push-to-main leg) is gated by the `production` GitHub Environment
     # (required reviewers); staging (workflow_dispatch) runs ungated.
-    environment: ${{ github.event_name == 'pull_request' && 'production' || '' }}
+    environment: ${{ github.event_name == 'push' && 'production' || '' }}
     permissions:
       id-token: write
       contents: read
@@ -68,10 +68,10 @@ jobs:
           done
           echo "all five usage-service images present for ${IMAGE_TAG} -> staging"
 
-      # PROD (PR to main): retag the five CI build sha images to floating
+      # PROD (merge to main): retag the five CI build sha images to floating
       # <component>-prod, plus api-<sha> -> plain `prod` for the HTTP chart.
       - name: Retag sha → prod (five images + chart)
-        if: github.event_name == 'pull_request'
+        if: github.event_name == 'push'
         env:
           HEAD_SHA: ${{ github.sha }}
         run: |
