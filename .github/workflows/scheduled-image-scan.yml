@@ -1,0 +1,68 @@
+name: scheduled image scan
+
+on:
+  schedule:
+    # Mondays 06:00 UTC
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: airflow
+            context: usage-service/airflow
+            file: usage-service/airflow/Dockerfile
+            trivyignore: usage-service/airflow/.trivyignore
+          - name: aggregation
+            context: usage-service
+            file: usage-service/airflow/Dockerfile.aggregation
+            trivyignore: ""
+          - name: consumer
+            context: usage-service
+            file: usage-service/airflow/Dockerfile.consumer
+            trivyignore: ""
+          - name: embed
+            context: usage-service
+            file: usage-service/airflow/Dockerfile.embed
+            trivyignore: ""
+          - name: api
+            context: usage-service
+            file: usage-service/airflow/Dockerfile.api
+            trivyignore: ""
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Build image (local, no push — fresh so OS packages are re-pulled)
+        uses: docker/build-push-action@v7
+        with:
+          context: ${{ matrix.context }}
+          file: ${{ matrix.file }}
+          push: false
+          load: true
+          no-cache: true
+          tags: usage-service:${{ matrix.name }}-scan
+
+      - name: Trivy image scan (gate on fixable CRITICAL/HIGH)
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          scan-type: image
+          image-ref: usage-service:${{ matrix.name }}-scan
+          scanners: vuln
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          exit-code: "1"
+          format: table
+          trivyignores: ${{ matrix.trivyignore }}
+        env:
+          TRIVY_DB_REPOSITORY: ghcr.io/aquasecurity/trivy-db:2
+          TRIVY_JAVA_DB_REPOSITORY: ghcr.io/aquasecurity/trivy-java-db:1
+          TRIVY_USERNAME: ${{ github.actor }}
+          TRIVY_PASSWORD: ${{ secrets.GITHUB_TOKEN }}
