@@ -43,7 +43,7 @@ dependencies = [
 # runtime images via `uv sync --no-dev`.
 [dependency-groups]
 dev = [
-    "pytest==8.3.4",
+    "pytest==9.0.3",
     "httpx==0.28.1",
     "ruff==0.9.6",
     "black==26.10.1",
