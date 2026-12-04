@@ -9,9 +9,9 @@ FROM apache/airflow:3.3.2-python3.11@sha256:a6685a7a708ed6fa910c2c05458d7f2b0db9
 
 USER root
 
+# Patch OS packages only.
 RUN apt-get update && \
     apt-get upgrade -y && \
-    apt-get install -y --no-install-recommends gcc librdkafka-dev && \
     apt-get clean && rm -rf /var/lib/apt/lists/*
 
 RUN for py in /usr/python/bin/python3 /usr/local/bin/python3 /usr/bin/python3; do \
@@ -56,4 +56,22 @@ RUN rm -rf \
 
 USER root
 RUN rm -f /bin/uv
+
+# Clear the last Trivy finding: setuptools 70.3.0 (CVE-2025-47273). It is NOT an installed
+# package — the installed setuptools is 84.x (patched), and setuptools' own vendored copies
+# (jaraco.context 6.1.0, wheel 0.48.0) are already current. 70.3.0 is the seed wheel that
+# `pip` and `virtualenv` bundle to bootstrap new environments. Two things carry the stale
+# 70.3.0 record and must both go:
+#   (1) the embedded seed wheels under virtualenv/seed/wheels/embed, and
+#   (2) the build-provenance SBOMs that *declare* those seeds — pip/_vendor/bom.cdx.json and
+#       virtualenv's sboms/virtualenv.cdx.json — which Trivy reads as a package source (these
+#       are why a clean filesystem still reported 70.3.0 with an empty PkgPath).
+# This orchestrator runs work via KubernetesPodOperator and never builds a local virtualenv,
+# so all of it is unused. Run as root to reach both /usr/python and /home/airflow/.local.
+RUN find / -type d -path "*virtualenv/seed/wheels/embed" -exec rm -rf {} + 2>/dev/null; \
+    find / -type f \( -path "*/pip/_vendor/bom.cdx.json" \
+                      -o -path "*/virtualenv-*/sboms/virtualenv.cdx.json" \) \
+         -delete 2>/dev/null; \
+    true
+
 USER airflow
