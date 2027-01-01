@@ -38,7 +38,7 @@ jobs:
             file: usage-service/airflow/Dockerfile.api
             trivyignore: ""
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Build image (local, no push — fresh so OS packages are re-pulled)
         uses: docker/build-push-action@v7
