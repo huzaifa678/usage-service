@@ -6,13 +6,13 @@ aiohttp==3.14.5
     # via langchain-community
 aiosignal==1.4.0
     # via aiohttp
-alembic==1.18.5
+alembic==1.20.1
     # via usage-service
-annotated-doc==0.0.5
+annotated-doc==0.0.7
     # via
     #   fastapi
     #   typer
-annotated-types==0.8.0
+annotated-types==0.9.0
     # via pydantic
 anyio==4.16.0
     # via
@@ -22,7 +22,7 @@ anyio==4.16.0
     #   openai
     #   starlette
     #   watchfiles
-asgiref==3.13.0
+asgiref==3.14.0
     # via opentelemetry-instrumentation-asgi
 asyncpg==0.32.0
     # via langchain-postgres
@@ -30,11 +30,11 @@ attrs==26.1.0
     # via
     #   aiohttp
     #   confluent-kafka
-authlib==1.9.2
+authlib==1.10.0
     # via confluent-kafka
-cachetools==7.2.8
+cachetools==7.3.6
     # via confluent-kafka
-certifi==2026.10.23
+certifi==2026.11.20
     # via
     #   confluent-kafka
     #   httpcore
@@ -42,39 +42,39 @@ certifi==2026.10.23
     #   requests
 cffi==2.1.1 ; platform_python_implementation != 'PyPy'
     # via cryptography
-charset-normalizer==3.5.2
+charset-normalizer==3.5.3
     # via requests
-click==8.5.0
+click==8.5.1
     # via
     #   huggingface-hub
     #   uvicorn
-cloudpickle==3.1.2
+cloudpickle==3.1.3
     # via joblib
 colorama==0.4.6 ; sys_platform == 'win32'
     # via
     #   tqdm
     #   typer
-confluent-kafka==2.15.0
+confluent-kafka==2.16.2
     # via usage-service
 cryptography==50.0.2
     # via
     #   authlib
     #   joserfc
-cuda-bindings==13.4.4 ; python_full_version < '3.15' and sys_platform == 'linux'
+cuda-bindings==13.5.1 ; python_full_version < '3.15' and sys_platform == 'linux'
     # via torch
-cuda-pathfinder==1.8.5 ; python_full_version < '3.15' and sys_platform == 'linux'
+cuda-pathfinder==1.10.2 ; python_full_version < '3.15' and sys_platform == 'linux'
     # via cuda-bindings
-cuda-toolkit==13.2.2 ; sys_platform == 'linux'
+cuda-toolkit==13.5.1 ; sys_platform == 'linux'
     # via torch
 distro==1.9.0
     # via
     #   langsmith
     #   openai
-fastapi==0.141.1
+fastapi==0.170.1
     # via usage-service
-fastavro==1.12.2
+fastavro==1.15.0
     # via usage-service
-filelock==4.2.7
+filelock==4.7.0
     # via
     #   huggingface-hub
     #   torch
@@ -92,40 +92,40 @@ googleapis-common-protos==1.76.0
     #   opentelemetry-exporter-otlp-proto-http
 greenlet==3.5.6
     # via sqlalchemy
-grpcio==1.85.1
+grpcio==1.86.1
     # via opentelemetry-exporter-otlp-proto-grpc
 h11==0.16.0
     # via
     #   httpcore
     #   httpcore2
     #   uvicorn
-hf-xet==1.8.0 ; platform_machine == 'AMD64' or platform_machine == 'ARM64' or platform_machine == 'aarch64' or platform_machine == 'amd64' or platform_machine == 'arm64' or platform_machine == 'x86_64'
+hf-xet==1.8.2 ; platform_machine == 'AMD64' or platform_machine == 'ARM64' or platform_machine == 'aarch64' or platform_machine == 'amd64' or platform_machine == 'arm64' or platform_machine == 'x86_64'
     # via huggingface-hub
 httpcore==1.0.9
     # via httpx
-httpcore2==2.16.0 ; sys_platform != 'emscripten'
+httpcore2==2.18.4 ; sys_platform != 'emscripten'
     # via httpx2
 httptools==0.9.0
     # via uvicorn
-httpx==0.28.1
+httpx==0.29.0
     # via
     #   confluent-kafka
     #   langgraph-sdk
     #   openai
 httpx-sse==0.4.3
     # via langchain-community
-httpx2==2.16.0
+httpx2==2.18.4
     # via
     #   huggingface-hub
     #   langsmith
 httpx2-jsfetch==1.0 ; python_full_version >= '3.12' and sys_platform == 'emscripten'
     # via httpx2
-huggingface-hub==2.4.0
+huggingface-hub==2.8.0
     # via
     #   sentence-transformers
     #   tokenizers
     #   transformers
-idna==3.20
+idna==3.22
     # via
     #   anyio
     #   httpx
@@ -134,23 +134,23 @@ idna==3.20
     #   yarl
 jinja2==3.1.6
     # via torch
-jiter==0.18.0
+jiter==0.21.0
     # via openai
 joblib==1.6.0
     # via scikit-learn
-joserfc==1.7.7
+joserfc==1.8.0
     # via authlib
-jsonpatch==1.39
+jsonpatch==1.49
     # via langchain-core
-jsonpointer==3.7
+jsonpointer==3.13
     # via jsonpatch
-langchain==1.3.14
+langchain==1.7.1
     # via usage-service
-langchain-classic==1.0.8
+langchain-classic==1.1.0
     # via langchain-community
 langchain-community==0.4.2
     # via usage-service
-langchain-core==1.5.2
+langchain-core==1.9.8
     # via
     #   langchain
     #   langchain-classic
@@ -163,34 +163,34 @@ langchain-core==1.5.2
     #   langgraph-prebuilt
     #   langgraph-sdk
     #   usage-service
-langchain-openai==1.4.1
+langchain-openai==1.8.11
     # via usage-service
 langchain-postgres==0.0.19
     # via usage-service
-langchain-protocol==0.0.20
+langchain-protocol==0.0.22
     # via
     #   langchain-core
     #   langgraph-sdk
-langchain-text-splitters==1.1.3
+langchain-text-splitters==1.2.0
     # via langchain-classic
-langgraph==1.2.19
+langgraph==1.3.6
     # via langchain
-langgraph-checkpoint==4.3.1
+langgraph-checkpoint==4.4.2
     # via
     #   langgraph
     #   langgraph-prebuilt
-langgraph-prebuilt==1.1.1
+langgraph-prebuilt==1.2.0
     # via langgraph
-langgraph-sdk==0.4.11
+langgraph-sdk==0.4.17
     # via langgraph
-langsmith==0.14.17
+langsmith==0.18.3
     # via
     #   langchain-classic
     #   langchain-community
     #   langchain-core
 mako==1.4.3
     # via alembic
-markdown-it-py==4.2.0
+markdown-it-py==4.4.0
     # via rich
 markupsafe==3.0.4
     # via
@@ -198,13 +198,13 @@ markupsafe==3.0.4
     #   mako
 mdurl==0.1.2
     # via markdown-it-py
-mpmath==1.3.0
+mpmath==1.4.1
     # via sympy
-multidict==7.2.1
+multidict==7.3.0
     # via
     #   aiohttp
     #   yarl
-narwhals==2.28.0
+narwhals==2.31.0
     # via scikit-learn
 networkx==3.6.1 ; python_full_version < '3.12'
     # via torch
@@ -230,52 +230,52 @@ numpy==2.5.4 ; python_full_version >= '3.12'
     #   scipy
     #   sentence-transformers
     #   transformers
-nvidia-cublas==13.4.1.3 ; sys_platform == 'linux'
+nvidia-cublas==13.11.0.59 ; sys_platform == 'linux'
     # via
     #   cuda-toolkit
     #   nvidia-cudnn-cu13
     #   nvidia-cusolver
-nvidia-cuda-cccl==13.3.4.3.1 ; sys_platform == 'linux'
+nvidia-cuda-cccl==13.3.5.0.6 ; sys_platform == 'linux'
     # via nvidia-nvshmem-cu13
-nvidia-cuda-cupti==13.2.86 ; (platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux')
+nvidia-cuda-cupti==13.5.76 ; (platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux')
     # via cuda-toolkit
-nvidia-cuda-nvrtc==13.2.86 ; sys_platform == 'linux'
+nvidia-cuda-nvrtc==13.5.79 ; sys_platform == 'linux'
     # via
     #   cuda-toolkit
     #   nvidia-cublas
-nvidia-cuda-runtime==13.2.86 ; (platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux')
+nvidia-cuda-runtime==13.5.76 ; (platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux')
     # via cuda-toolkit
-nvidia-cudnn-cu13==9.26.0.51 ; sys_platform == 'linux'
+nvidia-cudnn-cu13==9.29.0.40 ; sys_platform == 'linux'
     # via torch
-nvidia-cufft==12.2.0.57 ; (platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux')
+nvidia-cufft==12.5.0.65 ; (platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux')
     # via cuda-toolkit
-nvidia-cufile==1.17.1.22 ; (platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux')
+nvidia-cufile==1.20.1.14 ; (platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux')
     # via cuda-toolkit
-nvidia-cusolver==12.2.0.11 ; (platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux')
+nvidia-cusolver==12.4.2.4 ; (platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux')
     # via cuda-toolkit
-nvidia-cusparse==12.7.10.12 ; (platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux')
+nvidia-cusparse==12.9.8.2 ; (platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux')
     # via
     #   cuda-toolkit
     #   nvidia-cusolver
-nvidia-cusparselt-cu13==0.8.1 ; sys_platform == 'linux'
+nvidia-cusparselt-cu13==0.10.0 ; sys_platform == 'linux'
     # via torch
-nvidia-nccl-cu13==2.30.7 ; sys_platform == 'linux'
+nvidia-nccl-cu13==2.32.7 ; sys_platform == 'linux'
     # via torch
-nvidia-nvjitlink==13.4.92 ; (platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux')
+nvidia-nvjitlink==13.5.79 ; (platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux')
     # via
     #   cuda-toolkit
     #   nvidia-cufft
     #   nvidia-cusolver
     #   nvidia-cusparse
-nvidia-nvshmem-cu13==3.7.2 ; sys_platform == 'linux'
+nvidia-nvshmem-cu13==3.9.1 ; sys_platform == 'linux'
     # via torch
-nvidia-nvtx==13.2.86 ; (platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux')
+nvidia-nvtx==13.5.76 ; (platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux')
     # via cuda-toolkit
-openai==2.53.0
+openai==2.54.0
     # via
     #   langchain-openai
     #   usage-service
-opentelemetry-api==1.44.0
+opentelemetry-api==1.46.2
     # via
     #   opentelemetry-exporter-otlp-proto-grpc
     #   opentelemetry-exporter-otlp-proto-http
@@ -288,44 +288,44 @@ opentelemetry-api==1.44.0
     #   opentelemetry-sdk
     #   opentelemetry-semantic-conventions
     #   usage-service
-opentelemetry-exporter-otlp==1.44.0
+opentelemetry-exporter-otlp==1.46.2
     # via usage-service
-opentelemetry-exporter-otlp-proto-common==1.44.0
+opentelemetry-exporter-otlp-proto-common==1.46.2
     # via
     #   opentelemetry-exporter-otlp-proto-grpc
     #   opentelemetry-exporter-otlp-proto-http
-opentelemetry-exporter-otlp-proto-grpc==1.44.0
+opentelemetry-exporter-otlp-proto-grpc==1.46.2
     # via opentelemetry-exporter-otlp
-opentelemetry-exporter-otlp-proto-http==1.44.0
+opentelemetry-exporter-otlp-proto-http==1.46.2
     # via opentelemetry-exporter-otlp
-opentelemetry-instrumentation==0.65b0
+opentelemetry-instrumentation==0.67b2
     # via
     #   opentelemetry-instrumentation-asgi
     #   opentelemetry-instrumentation-fastapi
     #   opentelemetry-instrumentation-logging
     #   opentelemetry-instrumentation-requests
     #   opentelemetry-instrumentation-sqlalchemy
-opentelemetry-instrumentation-asgi==0.65b0
+opentelemetry-instrumentation-asgi==0.67b2
     # via opentelemetry-instrumentation-fastapi
-opentelemetry-instrumentation-fastapi==0.65b0
+opentelemetry-instrumentation-fastapi==0.67b2
     # via usage-service
-opentelemetry-instrumentation-logging==0.65b0
+opentelemetry-instrumentation-logging==0.67b2
     # via usage-service
-opentelemetry-instrumentation-requests==0.65b0
+opentelemetry-instrumentation-requests==0.67b2
     # via usage-service
-opentelemetry-instrumentation-sqlalchemy==0.65b0
+opentelemetry-instrumentation-sqlalchemy==0.67b2
     # via usage-service
-opentelemetry-proto==1.44.0
+opentelemetry-proto==1.46.2
     # via
     #   opentelemetry-exporter-otlp-proto-common
     #   opentelemetry-exporter-otlp-proto-grpc
     #   opentelemetry-exporter-otlp-proto-http
-opentelemetry-sdk==1.44.0
+opentelemetry-sdk==1.46.2
     # via
     #   opentelemetry-exporter-otlp-proto-grpc
     #   opentelemetry-exporter-otlp-proto-http
     #   usage-service
-opentelemetry-semantic-conventions==0.65b0
+opentelemetry-semantic-conventions==0.67b2
     # via
     #   opentelemetry-instrumentation
     #   opentelemetry-instrumentation-asgi
@@ -334,7 +334,7 @@ opentelemetry-semantic-conventions==0.65b0
     #   opentelemetry-instrumentation-requests
     #   opentelemetry-instrumentation-sqlalchemy
     #   opentelemetry-sdk
-opentelemetry-util-http==0.65b0
+opentelemetry-util-http==0.67b2
     # via
     #   opentelemetry-instrumentation-asgi
     #   opentelemetry-instrumentation-fastapi
@@ -343,9 +343,9 @@ orjson==3.13.0
     # via
     #   langgraph-sdk
     #   langsmith
-ormsgpack==1.13.0
+ormsgpack==1.13.1
     # via langgraph-checkpoint
-packaging==26.3
+packaging==26.4
     # via
     #   huggingface-hub
     #   langchain-core
@@ -353,9 +353,9 @@ packaging==26.3
     #   opentelemetry-instrumentation
     #   opentelemetry-instrumentation-sqlalchemy
     #   transformers
-pandas==3.0.5
+pandas==3.1.2
     # via usage-service
-pgvector==0.3.6
+pgvector==0.5.1
     # via
     #   langchain-postgres
     #   usage-service
@@ -363,25 +363,25 @@ propcache==0.5.4
     # via
     #   aiohttp
     #   yarl
-protobuf==7.36.2
+protobuf==7.37.1
     # via
     #   googleapis-common-protos
     #   opentelemetry-proto
-psycopg==3.2.3
+psycopg==3.3.11
     # via
     #   langchain-postgres
     #   usage-service
-psycopg-binary==3.2.3 ; implementation_name != 'pypy'
+psycopg-binary==3.3.11 ; implementation_name != 'pypy'
     # via psycopg
-psycopg-pool==3.3.3
+psycopg-pool==3.3.4
     # via langchain-postgres
-psycopg2-binary==2.9.12
+psycopg2-binary==2.9.13
     # via usage-service
 pybreaker==1.4.1
     # via usage-service
 pycparser==3.12 ; implementation_name != 'PyPy' and platform_python_implementation != 'PyPy'
     # via cffi
-pydantic==2.14.2
+pydantic==2.14.4
     # via
     #   fastapi
     #   langchain
@@ -391,20 +391,20 @@ pydantic==2.14.2
     #   langsmith
     #   openai
     #   pydantic-settings
-pydantic-core==2.50.2
+pydantic-core==2.50.5
     # via pydantic
-pydantic-settings==2.16.2
+pydantic-settings==2.16.4
     # via langchain-community
-pygments==2.21.0
+pygments==2.21.1
     # via rich
 python-dateutil==4.0.0
     # via pandas
-python-dotenv==1.2.2
+python-dotenv==1.2.5
     # via
     #   pydantic-settings
     #   usage-service
     #   uvicorn
-pyyaml==6.0.3
+pyyaml==6.0.5
     # via
     #   huggingface-hub
     #   langchain-classic
@@ -412,7 +412,7 @@ pyyaml==6.0.3
     #   langchain-core
     #   transformers
     #   uvicorn
-regex==2026.9.29
+regex==2026.12.31
     # via
     #   tiktoken
     #   transformers
@@ -441,7 +441,7 @@ scipy==1.18.1 ; python_full_version >= '3.12'
     # via
     #   scikit-learn
     #   sentence-transformers
-sentence-transformers==5.6.1
+sentence-transformers==5.7.0
     # via usage-service
 setuptools==84.2.1
     # via torch
@@ -451,36 +451,36 @@ sniffio==1.3.1
     # via
     #   langsmith
     #   openai
-sqlalchemy==2.1.6
+sqlalchemy==2.1.10
     # via
     #   alembic
     #   langchain-classic
     #   langchain-community
     #   langchain-postgres
-starlette==1.10.0
+starlette==1.11.2
     # via fastapi
 sympy==1.14.0
     # via torch
-tenacity==9.1.4
+tenacity==9.2.1
     # via
     #   langchain-community
     #   langchain-core
     #   usage-service
-threadpoolctl==3.7.0
+threadpoolctl==3.8.0
     # via scikit-learn
 tiktoken==0.14.0
     # via langchain-openai
 tokenizers==0.23.3
     # via transformers
-torch==2.15.0
+torch==2.16.0
     # via sentence-transformers
-tqdm==4.70.1
+tqdm==4.70.2
     # via
     #   huggingface-hub
     #   openai
     #   sentence-transformers
     #   transformers
-transformers==5.22.1
+transformers==5.27.1
     # via sentence-transformers
 triton==3.9.0 ; python_full_version < '3.16' and sys_platform == 'linux'
     # via torch
@@ -488,7 +488,7 @@ truststore==0.10.5 ; sys_platform != 'emscripten'
     # via
     #   httpcore2
     #   httpx2
-typer==0.27.3
+typer==0.30.3
     # via transformers
 typing-extensions==4.16.0
     # via
@@ -519,7 +519,7 @@ typing-extensions==4.16.0
     #   starlette
     #   torch
     #   typing-inspection
-typing-inspection==0.4.4
+typing-inspection==0.4.5
     # via
     #   fastapi
     #   pydantic
@@ -529,15 +529,15 @@ tzdata==2026.6
     #   pandas
     #   psycopg
     #   python-dateutil
-urllib3==2.8.0
+urllib3==2.8.1
     # via requests
-uuid-utils==0.19.0
+uuid-utils==0.20.0
     # via
     #   langchain-core
     #   langsmith
-uvicorn==0.52.1
+uvicorn==0.58.0
     # via usage-service
-uvloop==0.23.0 ; platform_python_implementation != 'PyPy' and sys_platform != 'cygwin' and sys_platform != 'win32'
+uvloop==0.24.0 ; platform_python_implementation != 'PyPy' and sys_platform != 'cygwin' and sys_platform != 'win32'
     # via uvicorn
 watchfiles==1.3.0
     # via uvicorn
@@ -550,11 +550,11 @@ wrapt==2.5.2
     # via
     #   opentelemetry-instrumentation
     #   opentelemetry-instrumentation-sqlalchemy
-xxhash==4.0.2
+xxhash==4.1.0
     # via
     #   langgraph
     #   langsmith
 yarl==1.25.1
     # via aiohttp
-zstandard==0.25.0
+zstandard==0.26.0
     # via langsmith
